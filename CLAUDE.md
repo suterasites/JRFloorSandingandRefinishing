@@ -72,6 +72,11 @@
 - **Spacing:** Use intentional, consistent spacing tokens - not random Tailwind steps.
 - **Depth:** Surfaces should have a layering system (base → elevated → floating), not all sit at the same z-plane.
 
+## Deployment
+- **Always deploy changes to GitHub and Vercel** after making code changes.
+- Git remote: `origin` at `https://github.com/suterasites/JRFloorSandingandRefinishing.git`
+- Push to `main` branch, then deploy to Vercel with `vercel --prod --yes`.
+
 ## Hard Rules
 - Do not add sections, features, or content not in the reference
 - Do not "improve" a reference design - match it
