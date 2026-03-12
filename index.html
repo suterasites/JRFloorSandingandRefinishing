@@ -525,6 +525,10 @@
   </section>
 
   <!-- Testimonials -->
+  <style>
+    .testimonial-card { width: calc(100% - 0px); }
+    @media (min-width: 768px) { .testimonial-card { width: calc(33.333% - 16px); } }
+  </style>
   <section class="py-20 sm:py-28 relative" style="background-color: #1a1a1a;" aria-label="Customer testimonials">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <!-- Header row: label + heading on left, arrows on right -->
@@ -548,7 +552,7 @@
         <div class="flex gap-6" id="testimonial-track" style="transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);">
 
           <!-- Card 1 -->
-          <blockquote class="p-8 flex flex-col justify-between flex-shrink-0" style="background-color: #fe9102; min-height: 320px; width: calc(33.333% - 16px);">
+          <blockquote class="p-8 flex flex-col justify-between flex-shrink-0 testimonial-card" style="background-color: #fe9102; min-height: 320px;">
             <div>
               <div class="flex items-center gap-3 mb-6">
                 <img src="https://placehold.co/44x44" alt="Sarah K." class="w-11 h-11 rounded-full object-cover">
@@ -572,7 +576,7 @@
           </blockquote>
 
           <!-- Card 2 -->
-          <blockquote class="p-8 flex flex-col justify-between flex-shrink-0" style="background-color: #262626; min-height: 320px; width: calc(33.333% - 16px);">
+          <blockquote class="p-8 flex flex-col justify-between flex-shrink-0 testimonial-card" style="background-color: #262626; min-height: 320px;">
             <div>
               <div class="flex items-center gap-3 mb-6">
                 <img src="https://placehold.co/44x44" alt="Mark T." class="w-11 h-11 rounded-full object-cover">
@@ -596,7 +600,7 @@
           </blockquote>
 
           <!-- Card 3 -->
-          <blockquote class="p-8 flex flex-col justify-between flex-shrink-0" style="background-color: #262626; min-height: 320px; width: calc(33.333% - 16px);">
+          <blockquote class="p-8 flex flex-col justify-between flex-shrink-0 testimonial-card" style="background-color: #262626; min-height: 320px;">
             <div>
               <div class="flex items-center gap-3 mb-6">
                 <img src="https://placehold.co/44x44" alt="Lisa D." class="w-11 h-11 rounded-full object-cover">
@@ -620,7 +624,7 @@
           </blockquote>
 
           <!-- Card 4 -->
-          <blockquote class="p-8 flex flex-col justify-between flex-shrink-0" style="background-color: #262626; min-height: 320px; width: calc(33.333% - 16px);">
+          <blockquote class="p-8 flex flex-col justify-between flex-shrink-0 testimonial-card" style="background-color: #262626; min-height: 320px;">
             <div>
               <div class="flex items-center gap-3 mb-6">
                 <img src="https://placehold.co/44x44" alt="David R." class="w-11 h-11 rounded-full object-cover">
@@ -644,7 +648,7 @@
           </blockquote>
 
           <!-- Card 5 -->
-          <blockquote class="p-8 flex flex-col justify-between flex-shrink-0" style="background-color: #262626; min-height: 320px; width: calc(33.333% - 16px);">
+          <blockquote class="p-8 flex flex-col justify-between flex-shrink-0 testimonial-card" style="background-color: #262626; min-height: 320px;">
             <div>
               <div class="flex items-center gap-3 mb-6">
                 <img src="https://placehold.co/44x44" alt="Jenny M." class="w-11 h-11 rounded-full object-cover">
@@ -678,9 +682,15 @@
           var next = document.getElementById('testimonial-next');
           var cards = track.children;
           var currentIndex = 0;
-          var visibleCards = 3;
-          var maxIndex = cards.length - visibleCards;
           var gap = 24;
+
+          function getVisibleCards() {
+            return window.innerWidth >= 768 ? 3 : 1;
+          }
+
+          function getMaxIndex() {
+            return cards.length - getVisibleCards();
+          }
 
           function getCardWidth() {
             return cards[0].offsetWidth + gap;
@@ -691,7 +701,7 @@
           }
 
           next.addEventListener('click', function() {
-            if (currentIndex < maxIndex) {
+            if (currentIndex < getMaxIndex()) {
               currentIndex++;
               updatePosition();
             }
@@ -702,6 +712,13 @@
               currentIndex--;
               updatePosition();
             }
+          });
+
+          window.addEventListener('resize', function() {
+            if (currentIndex > getMaxIndex()) {
+              currentIndex = getMaxIndex();
+            }
+            updatePosition();
           });
         })();
       </script>
